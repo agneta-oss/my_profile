@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Agneta Okongo – Aspiring Data Engineer. B.Tech Electronics & Computer Engineering. ALX Data Engineering Program." />
+  <title>Agneta Okongo · Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sidebar-bg:   #0f1623;
+      --sidebar-w:    260px;
+      --topbar-bg:    #1a2332;
+      --topbar-h:     64px;
+      --page-bg:      #e8eef6;
+      --card-bg:      #ffffff;
+      --blue:         #2563eb;
+      --blue-light:   #3b82f6;
+      --green:        #10b981;
+      --amber:        #f59e0b;
+      --purple:       #8b5cf6;
+      --teal:         #06b6d4;
+      --text-white:   #ffffff;
+      --text-light:   #cbd5e1;
+      --text-muted:   #94a3b8;
+      --text-dark:    #1e293b;
+      --text-mid:     #475569;
+      --border-dark:  rgba(255,255,255,0.07);
+      --radius:       12px;
+      --radius-sm:    8px;
+    }
+
+    html, body { height: 100%; font-family: 'Inter', sans-serif; overflow: hidden; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--topbar-h);
+      background: var(--topbar-bg);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .topbar-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: white;
+    }
+    .topbar-right { text-align: right; }
+    .topbar-name { font-size: 15px; font-weight: 600; color: var(--text-white); }
+    .topbar-role { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed; top: var(--topbar-h); left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--sidebar-bg);
+      padding: 20px 12px;
+      border-right: 1px solid var(--border-dark);
+      z-index: 90;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 16px; border-radius: var(--radius-sm);
+      cursor: pointer; color: var(--text-light);
+      font-size: 14px; font-weight: 500;
+      transition: all 0.18s; margin-bottom: 4px;
+      border: none; background: none; width: 100%; text-align: left;
+    }
+    .nav-item i { font-size: 20px; flex-shrink: 0; }
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: white; }
+    .nav-item.active { background: var(--blue); color: white; }
+
+    /* ── MAIN ── */
+    .main {
+      position: fixed;
+      top: var(--topbar-h); left: var(--sidebar-w); right: 0; bottom: 0;
+      background: var(--page-bg);
+      overflow-y: auto;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; padding: 32px 36px 60px; }
+    .page.active { display: block; }
+
+    /* ── SECTION HEADING ── */
+    .section-heading {
+      font-size: 20px; font-weight: 700; color: var(--text-dark);
+      border-left: 4px solid var(--blue);
+      padding-left: 14px; margin-bottom: 22px; margin-top: 32px;
+    }
+
+    /* ══════════════════════
+       DASHBOARD
+    ══════════════════════ */
+    .dash-hero {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      margin-bottom: 8px;
+      color: white;
+    }
+    .dash-hero h1 { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+    .dash-hero .role { font-size: 16px; opacity: 0.85; margin-bottom: 12px; }
+    .dash-hero .tagline { font-size: 14px; opacity: 0.75; max-width: 520px; line-height: 1.65; margin-bottom: 28px; }
+    .dash-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.08);
+      color: white; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.05em; cursor: pointer; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+    .cred-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .cred-card {
+      background: var(--card-bg); border-radius: var(--radius);
+      padding: 26px 16px; text-align: center;
+      border-top: 3px solid transparent;
+    }
+    .cred-card:nth-child(1) { border-color: var(--blue); }
+    .cred-card:nth-child(2) { border-color: var(--green); }
+    .cred-card:nth-child(3) { border-color: var(--amber); }
+    .cred-card:nth-child(4) { border-color: var(--purple); }
+    .cred-num { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+    .cred-card:nth-child(1) .cred-num { color: var(--blue); }
+    .cred-card:nth-child(2) .cred-num { color: var(--green); }
+    .cred-card:nth-child(3) .cred-num { color: var(--amber); }
+    .cred-card:nth-child(4) .cred-num { color: var(--purple); }
+    .cred-label { font-size: 12px; color: var(--text-mid); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .service-card {
+      background: var(--card-bg); border-radius: var(--radius);
+      padding: 26px 20px;
+      border-left: 4px solid var(--blue);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .service-card:nth-child(2) { border-color: var(--green); }
+    .service-card:nth-child(3) { border-color: var(--amber); }
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.10); }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 14px;
+    }
+    .service-card:nth-child(1) .service-icon { background: #eff6ff; color: var(--blue); }
+    .service-card:nth-child(2) .service-icon { background: #ecfdf5; color: var(--green); }
+    .service-card:nth-child(3) .service-icon { background: #fffbeb; color: var(--amber); }
+    .service-title { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+    .service-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+    .collab-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border-radius: var(--radius); padding: 40px;
+      text-align: center; border: 1px solid #dbeafe;
+      margin-top: 32px;
+    }
+    .collab-box h2 { font-size: 22px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+    .collab-box p { font-size: 14px; color: var(--text-mid); max-width: 480px; margin: 0 auto 24px; line-height: 1.65; }
+    .collab-btns { display: flex; gap: 12px; justify-content: center; }
+    .btn-blue {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; background: var(--blue); color: white;
+      border-radius: var(--radius-sm); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.05em; cursor: pointer; border: none;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .btn-blue:hover { background: #1d4ed8; }
+    .btn-green-out {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; background: transparent;
+      border: 2px solid var(--green); color: var(--green);
+      border-radius: var(--radius-sm); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.05em; cursor: pointer; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-green-out:hover { background: #ecfdf5; }
+
+    /* ══════════════════════
+       PROFILE
+    ══════════════════════ */
+    .profile-wrap {
+      max-width: 660px; margin: 0 auto;
+      background: #f1f5f9; border-radius: var(--radius);
+      overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .profile-hero {
+      background: #0f1623;
+      padding: 40px 24px 32px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .profile-photo {
+      width: 100px; height: 100px; border-radius: 50%;
+      border: 3px solid var(--blue-light);
+      background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: 700; color: white; margin-bottom: 16px;
+    }
+    .profile-hero h2 { font-size: 24px; font-weight: 700; color: white; margin-bottom: 5px; }
+    .profile-hero .role-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 22px; }
+    .p-stat-row { display: flex; gap: 14px; width: 100%; justify-content: center; margin-bottom: 20px; }
+    .p-stat {
+      flex: 1; max-width: 175px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm); padding: 16px; text-align: center;
+    }
+    .p-stat-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; margin: 0 auto 10px;
+    }
+    .p-stat-num { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .p-stat-label { font-size: 11px; color: var(--text-muted); }
+    .p-socials { display: flex; gap: 12px; }
+    .p-social {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: white; text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .p-social:hover { opacity: 0.8; }
+
+    .ps { background: #f1f5f9; padding: 24px; border-bottom: 1px solid #e2e8f0; }
+    .ps:last-child { border-bottom: none; }
+    .ps-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .ps-ico {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: white; flex-shrink: 0;
+    }
+    .ps-head h3 { font-size: 17px; font-weight: 700; color: var(--text-dark); }
+
+    .info-row {
+      background: white; border-radius: var(--radius-sm);
+      padding: 14px 18px; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .info-row:last-child { margin-bottom: 0; }
+    .info-ico {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: white; flex-shrink: 0;
+    }
+    .info-lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; }
+    .info-val { font-size: 14px; font-weight: 600; color: var(--text-dark); }
+
+    .bio-body {
+      background: white; border-radius: var(--radius-sm);
+      padding: 22px; font-size: 14px; line-height: 1.8; color: var(--text-mid);
+    }
+
+    .exp-row {
+      background: white; border-radius: var(--radius-sm);
+      padding: 18px; margin-bottom: 10px;
+      display: flex; gap: 14px;
+    }
+    .exp-row:last-child { margin-bottom: 0; }
+    .exp-ico {
+      width: 44px; height: 44px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: white; flex-shrink: 0;
+    }
+    .exp-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+    .exp-company { font-size: 13px; font-weight: 600; color: var(--blue); margin-bottom: 8px; }
+    .exp-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+    .exp-badge {
+      font-size: 12px; padding: 3px 10px; border-radius: 20px;
+      background: #f1f5f9; color: var(--text-mid);
+      border: 1px solid #e2e8f0; font-weight: 500;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .exp-date-str { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+    .highlights-box {
+      background: #f0fdf4; border-radius: var(--radius-sm);
+      padding: 12px 16px; margin-top: 10px;
+    }
+    .hl-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; }
+    .hl-item { font-size: 13px; color: var(--text-mid); margin-bottom: 5px; display: flex; gap: 8px; line-height: 1.5; }
+    .hl-item::before { content: '●'; color: var(--green); font-size: 8px; margin-top: 5px; flex-shrink: 0; }
+
+    .exp-status {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      padding: 3px 10px; border-radius: 20px;
+      background: #dcfce7; color: #16a34a; margin-bottom: 6px;
+    }
+
+    .eg { border-radius: var(--radius-sm); padding: 16px 18px; margin-bottom: 10px; }
+    .eg:last-child { margin-bottom: 0; }
+    .eg-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    .eg-blue  { background: #eff6ff; } .eg-blue .eg-title  { color: var(--blue); }
+    .eg-green { background: #ecfdf5; } .eg-green .eg-title { color: var(--green); }
+    .eg-purple{ background: #f5f3ff; } .eg-purple .eg-title{ color: var(--purple); }
+    .eg-amber { background: #fffbeb; } .eg-amber .eg-title { color: var(--amber); }
+    .s-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .s-tag {
+      font-size: 13px; padding: 5px 13px; border-radius: 20px;
+      background: white; color: var(--text-dark);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .cert-row {
+      background: #fffbf0; border-radius: var(--radius-sm);
+      padding: 16px 18px; margin-bottom: 10px;
+      display: flex; gap: 14px;
+    }
+    .cert-row:last-child { margin-bottom: 0; }
+    .cert-ico {
+      width: 44px; height: 44px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; background: var(--amber); color: white; flex-shrink: 0;
+    }
+    .cert-name { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+    .cert-org  { font-size: 13px; font-weight: 600; color: var(--amber); margin-bottom: 4px; }
+    .cert-date { font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
+    .cert-desc { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+
+    /* ══════════════════════
+       PLACEHOLDER PAGES
+    ══════════════════════ */
+    .ph { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 65vh; text-align: center; padding: 40px; }
+    .ph-ico { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 34px; margin: 0 auto 20px; }
+    .ph h2 { font-size: 22px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+    .ph p { font-size: 14px; color: var(--text-mid); max-width: 380px; line-height: 1.65; }
+    .ph-badge { display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; padding: 6px 16px; border-radius: 20px; }
+
+    /* Scroll to top */
+    .scroll-top {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--teal); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; cursor: pointer; border: none;
+      box-shadow: 0 4px 14px rgba(6,182,212,0.4);
+      opacity: 0; transition: opacity 0.2s; z-index: 200;
+    }
+    .scroll-top.vis { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-avatar">AO</div>
+    <div class="topbar-right">
+      <div class="topbar-name">Agneta Okongo</div>
+      <div class="topbar-role">Data Analyst | Data Engineer</div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <button class="nav-item active" onclick="showPage('dashboard',this)">
+      <i class="ti ti-layout-dashboard"></i> Dashboard
+    </button>
+    <button class="nav-item" onclick="showPage('profile',this)">
+      <i class="ti ti-user"></i> Profile
+    </button>
+    <button class="nav-item" onclick="showPage('portfolio',this)">
+      <i class="ti ti-folder"></i> Portfolio
+    </button>
+    <button class="nav-item" onclick="showPage('my_story',this)">
+      <i class="ti ti-video"></i> My Story
+    </button>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main" id="main">
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="dash-hero">
+        <h1>Agneta Okongo</h1>
+        <p class="role">Data Analyst | Data Engineer</p>
+        <p class="tagline">Transforming raw field data into meaningful insights that drive impact in social development. Open to collaborate on data-driven projects within mission-driven organisations.</p>
+        <div class="dash-btns">
+          <!-- ✏️ Update your email -->
+          <a href="mailto:atienoagneta49@gmail.com" class="btn-ghost"><i class="ti ti-mail"></i> GET IN TOUCH</a>
+          <!-- ✏️ Update your LinkedIn URL -->
+          <a href="https://linkedin.com/in/agneta-okongo" target="_blank" class="btn-ghost"><i class="ti ti-brand-linkedin"></i> CONNECT ON LINKEDIN</a>
+        </div>
+      </div>
+
+      <div class="section-heading">Professional Credentials</div>
+      <div class="cred-grid">
+        <div class="cred-card"><div class="cred-num">3+</div><div class="cred-label">Years in M&amp;E</div></div>
+        <div class="cred-card"><div class="cred-num">B.Tech</div><div class="cred-label">Education Level</div></div>
+        <div class="cred-card"><div class="cred-num">2</div><div class="cred-label">Certifications</div></div>
+        <div class="cred-card"><div class="cred-num">4</div><div class="cred-label">Expertise Areas</div></div>
+      </div>
+
+      <div class="section-heading">Services I Offer</div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="ti ti-chart-bar"></i></div>
+          <div class="service-title">Data Analysis &amp; Visualisation</div>
+          <div class="service-desc">Turning raw datasets into clear, actionable dashboards and reports using Excel and Power BI to support decision-making.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="ti ti-database"></i></div>
+          <div class="service-title">Data Engineering &amp; Pipelines</div>
+          <div class="service-desc">Building scalable data pipelines, warehousing solutions, and ETL processes to manage data across its full lifecycle.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="ti ti-clipboard-check"></i></div>
+          <div class="service-title">M&amp;E &amp; Program Data Support</div>
+          <div class="service-desc">Supporting NGOs with data collection, validation, quality assurance, and impact reporting for social development programs.</div>
+        </div>
+      </div>
+
+      <div class="collab-box">
+        <h2>Ready to Collaborate?</h2>
+        <p>I'm always open to discussing new opportunities, data projects, and partnerships. Let's connect and explore how we can work together.</p>
+        <div class="collab-btns">
+          <a href="mailto:atienoagneta49@gmail.com" class="btn-blue"><i class="ti ti-mail"></i> SEND EMAIL</a>
+          <!-- ✏️ Update your WhatsApp number -->
+          <a href="https://wa.me/+254795590095" target="_blank" class="btn-green-out"><i class="ti ti-brand-whatsapp"></i> WHATSAPP</a>
+        </div>
+      </div>
+    </div>
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  /* Your CSS styling */
+  .profile-photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 4px solid #ffffff20;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+
+  .profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+    <!-- PROFILE -->
+    <div id="page-profile" class="page">
+      <div class="profile-wrap">
+
+       <!-- Dark hero -->
+       <div class="profile-hero">
+          <div class="profile-photo">
+              <img 
+                 src="https://drive.google.com/thumbnail?id=1GZEsm8t59k38A6Cm_H_NhcQTvN-Z_CoP&sz=w1000" 
+              >
+          </div>
+          <h2>Agneta Okongo</h2>
+
+<!--.profile-photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 4px solid #ffffff20;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}-->
+
+          <div class="role-sub">Data Analyst | Data Engineer · Kenya</div>
+          <div class="p-stat-row">
+            <div class="p-stat">
+              <div class="p-stat-icon" style="background:#7c3aed"><i class="ti ti-briefcase"></i></div>
+              <div class="p-stat-num" style="color:#3b82f6">3+</div>
+              <div class="p-stat-label">Years Experience</div>
+            </div>
+            <div class="p-stat">
+              <div class="p-stat-icon" style="background:#10b981"><i class="ti ti-school"></i></div>
+              <div class="p-stat-num" style="color:#10b981">B.Tech</div>
+              <div class="p-stat-label">Education</div>
+            </div>
+          </div>
+          <div class="p-socials">
+            <a href="mailto:atienoagneta49@gmail.com" class="p-social" style="background:#2563eb"><i class="ti ti-mail"></i></a>
+            <a href="https://wa.me/254700000000" class="p-social" style="background:#25d366"><i class="ti ti-brand-whatsapp"></i></a>
+            <a href="https://linkedin.com/in/agneta-okongo" target="_blank" class="p-social" style="background:#0077b5"><i class="ti ti-brand-linkedin"></i></a>
+          </div>
+        </div>
+
+        <!-- Personal Information -->
+        <div class="ps">
+          <div class="ps-head">
+            <div class="ps-ico" style="background:#7c3aed"><i class="ti ti-user"></i></div>
+            <h3>Personal Information</h3>
+          </div>
+          <div class="info-row">
+            <div class="info-ico" style="background:#2563eb"><i class="ti ti-user"></i></div>
+            <div><div class="info-lbl">Full Name</div><div class="info-val">Agneta Okongo</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-ico" style="background:#06b6d4"><i class="ti ti-mail"></i></div>
+            <!-- ✏️ Update email -->
+            <div><div class="info-lbl">Primary Email</div><div class="info-val">atienoagneta49@gmail.com</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-ico" style="background:#25d366"><i class="ti ti-brand-whatsapp"></i></div>
+            <!-- ✏️ Update WhatsApp -->
+            <div><div class="info-lbl">WhatsApp</div><div class="info-val">+254 795 590 095</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-ico" style="background:#7c3aed"><i class="ti ti-map-pin"></i></div>
+            <div><div class="info-lbl">Location</div><div class="info-val">Kenya · Open to remote</div></div>
+          </div>
+        </div>
+
+        <!-- Professional Bio -->
+        <div class="ps">
+          <div class="ps-head">
+            <div class="ps-ico" style="background:#10b981"><i class="ti ti-info-circle"></i></div>
+            <h3>Professional Bio</h3>
+          </div>
+          <div class="bio-body">
+            Aspiring Data Analyst with <strong style="color:var(--text-dark)">3+ years of experience</strong> in community-based NGO work, specialising in Monitoring, Evaluation, and Data-driven Program Support.<br><br>
+            My engineering foundation, spanning systems thinking, technical problem-solving, and data interpretation equips me to bridge the gap between raw field data and actionable insights. This, combined with hands-on experience in data collection, validation, and reporting, fuels my drive to transform complex datasets into meaningful outcomes.<br><br>
+            Currently upskilling through the <strong style="color:var(--text-dark)">ALX Data Engineering program</strong>, deepening my skills in Excel, Power BI and SQL while building expertise in data pipelines, data warehousing, and scalable data infrastructure, skills that complement my analytical background and position me to work across the full data lifecycle, from collection to insight. I am passionate about leveraging data to drive impact in social development and aim to build a career in data within mission-driven organisations.
+          </div>
+        </div>
+
+        <!-- Work Experience -->
+        <div class="ps">
+          <div class="ps-head">
+            <div class="ps-ico" style="background:#2563eb"><i class="ti ti-briefcase"></i></div>
+            <h3>Work Experience</h3>
+          </div>
+          <div class="exp-row">
+            <div class="exp-ico" style="background:#2563eb"><i class="ti ti-database"></i></div>
+            <div>
+              <div class="exp-title">Monitoring and Evaluation(M&E) Officer</div>
+              <div class="exp-company">IAD Organisation . Homa Bay, Kenya</div>
+              <div class="exp-meta">
+                <span class="exp-badge">Part-time</span>
+                <span class="exp-badge"><i class="ti ti-map-pin" style="font-size:11px"></i> Remote</span>
+              </div>
+              <div class="exp-date-str">2024 – Present</div>
+            </div>
+          </div>
+          <div class="exp-row">
+            <div class="exp-ico" style="background:#10b981"><i class="ti ti-clipboard-check"></i></div>
+            <div>
+              <div class="exp-title">Data Officer</div>
+              <!-- ✏️ Update NGO name -->
+              <div class="exp-company">TINADA Youth Action Africa · Kisumu, Kenya</div>
+              <div class="exp-meta">
+                <span class="exp-badge">Full-time</span>
+                <span class="exp-badge"><i class="ti ti-map-pin" style="font-size:11px"></i> Kenya</span>
+              </div>
+              <div class="exp-date-str">Jan 2023 – Dec 2023</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="ps">
+          <div class="ps-head">
+            <div class="ps-ico" style="background:#10b981"><i class="ti ti-school"></i></div>
+            <h3>Education</h3>
+          </div>
+          <div class="exp-row" style="flex-direction:column;gap:0">
+            <div style="display:flex;gap:14px;margin-bottom:12px">
+              <div class="exp-ico" style="background:#10b981"><i class="ti ti-school"></i></div>
+              <div>
+                <div class="exp-title">B.Tech, Electronics &amp; Computer Engineering</div>
+                <!-- ✏️ Update university -->
+                <div class="exp-company">Kirinyaga University · Kutus, Kenya</div>
+                <div class="exp-status">Completed</div>
+                <div class="exp-date-str">Graduated</div>
+              </div>
+            </div>
+            <div class="highlights-box">
+              <div class="hl-label">Highlights</div>
+              <div class="hl-item">Strong foundation in systems thinking, data interpretation, and technical problem-solving</div>
+              <div class="hl-item">Focus: Electronics, computer systems, and engineering principles directly applicable to data engineering</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Areas of Expertise -->
+        <div class="ps">
+          <div class="ps-head">
+            <div class="ps-ico" style="background:#8b5cf6"><i class="ti ti-star"></i></div>
+            <h3>Areas of Expertise</h3>
+          </div>
+          <div class="eg eg-blue">
+            <div class="eg-title">Data &amp; Analytics</div>
+            <div class="s-tags">
+              <span class="s-tag">Microsoft Excel</span>
+              <span class="s-tag">Power BI</span>
+              <span class="s-tag">Data Visualisation</span>
+              <span class="s-tag">Data Quality Assurance</span>
+            </div>
+          </div>
+          <div class="eg eg-green">
+            <div class="eg-title">Data Engineering</div>
+            <div class="s-tags">
+              <span class="s-tag">Data Pipelines</span>
+              <span class="s-tag">Data Warehousing</span>
+              <span class="s-tag">ETL Processes</span>
+              <span class="s-tag">Scalable Infrastructure</span>
+            </div>
+          </div>
+          <div class="eg eg-amber">
+            <div class="eg-title">M&amp;E &amp; Program Support</div>
+            <div class="s-tags">
+              <span class="s-tag">Program Monitoring</span>
+              <span class="s-tag">Field Data Collection</span>
+              <span class="s-tag">Reporting &amp; Validation</span>
+              <span class="s-tag">Decision Support</span>
+            </div>
+          </div>
+          <div class="eg eg-purple">
+            <div class="eg-title">Engineering Foundation</div>
+            <div class="s-tags">
+              <span class="s-tag">Systems Thinking</span>
+              <span class="s-tag">Problem Analysis</span>
+              <span class="s-tag">Technical Documentation</span>
+              <span class="s-tag">Electronics Fundamentals</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="ps">
+          <div class="ps-head">
+            <div class="ps-ico" style="background:#f59e0b"><i class="ti ti-certificate"></i></div>
+            <h3>Certifications</h3>
+          </div>
+         <!-- <div class="cert-row">
+            <div class="cert-ico"><i class="ti ti-rosette-discount-check"></i></div>
+            <div>
+              <div class="cert-name">###</div>
+              <div class="cert-org">###</div>
+              <div class="cert-date">###</div>
+              <div class="cert-desc">###</div>
+            </div>
+          </div> -->
+          <!-- ✏️ Add more certifications here by duplicating the cert-row above -->
+          <div class="cert-row">
+            <div class="cert-ico"><i class="ti ti-rosette-discount-check"></i></div>
+            <div>
+              <div class="cert-name">B.Tech Electronics &amp; Computer Engineering</div>
+              <!-- ✏️ Update university -->
+              <div class="cert-org">Kirinyaga University</div>
+              <div class="cert-date">Completed</div>
+              <div class="cert-desc">Engineering foundations in systems, computation, and data handling.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+
+
+<!-- PORTFOLIO -->
+<div id="page-portfolio" class="page">
+  <div class="section-heading">Portfolio Projects</div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon" style="background:#eff6ff;color:var(--blue)"><i class="ti ti-heart"></i></div>
+      <div class="service-title">Safe Space (ALX Team Project)</div>
+      <div class="service-desc">An application designed as a safe space for self-expression; a creative outlet for managing stress, anxiety, depression, anger and overall mental well-being. This way users can have access to timely mental health support and information from  anywhere without fear of judgement.
+</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <a href="https://docs.google.com/presentation/d/117lqqJldQa0g59_k5v_xPkldj8FhpLiUwZgSCCDZWKU/edit?usp=sharing" target="_blank" class="btn-blue" style="font-size:11px;padding:9px 14px">
+          <i class="ti ti-presentation"></i> VIEW SLIDES
+        </a>
+        <a href="https://yourproject.netlify.app" target="_blank" class="btn-green-out" style="font-size:11px;padding:9px 14px">
+          <!-- <i class="ti ti-external-link"></i> LIVE DEMO -->
+        </a>
+      </div>
+    </div>
+
+    <!-- <div class="service-card" style="border-color:var(--green)">
+      <div class="service-icon" style="background:#ecfdf5;color:var(--green)"><i class="ti ti-database"></i></div>
+      <div class="service-title">Field Data ETL Pipeline</div>
+      <div class="service-desc">A Python-based ETL pipeline that ingests raw field survey data, cleans and validates it, then loads it into a PostgreSQL warehouse for reporting.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <a href="https://github.com/yourusername/etl-pipeline" target="_blank" class="btn-blue" style="font-size:11px;padding:9px 14px">
+          <i class="ti ti-brand-github"></i> GITHUB
+        </a>
+      </div>
+    </div> 
+
+   <div class="service-card" style="border-color:var(--amber)">
+      <div class="service-icon" style="background:#fffbeb;color:var(--amber)"><i class="ti ti-table"></i></div>
+      <div class="service-title">M&E Data Tracker (Excel)</div>
+      <div class="service-desc">An advanced Excel workbook with automated data validation, pivot-based reporting, and conditional dashboards for monthly M&E data submissions.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <a href="https://github.com/yourusername/me-tracker" target="_blank" class="btn-blue" style="font-size:11px;padding:9px 14px">
+          <i class="ti ti-brand-github"></i> GITHUB
+        </a>
+      </div>
+    </div> 
+
+     <div class="service-card" style="border-color:var(--purple)">
+      <div class="service-icon" style="background:#f5f3ff;color:var(--purple)"><i class="ti ti-map"></i></div>
+      <div class="service-title">Community Needs Assessment Analysis</div>
+      <div class="service-desc">Cleaned, analysed, and visualised survey data from 1,200 respondents across 3 regions to identify priority intervention areas for a development program.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <a href="https://github.com/yourusername/needs-assessment" target="_blank" class="btn-blue" style="font-size:11px;padding:9px 14px">
+          <i class="ti ti-brand-github"></i> GITHUB
+        </a>
+        <a href="https://yourproject2.netlify.app" target="_blank" class="btn-green-out" style="font-size:11px;padding:9px 14px">
+          <i class="ti ti-external-link"></i> LIVE DEMO
+        </a>
+      </div>
+    </div> 
+
+    <div class="service-card" style="border-color:var(--teal)">
+      <div class="service-icon" style="background:#ecfeff;color:var(--teal)"><i class="ti ti-server"></i></div>
+      <div class="service-title">Data Warehouse Design (ALX Project)</div>
+      <div class="service-desc">Designed and implemented a star-schema data warehouse for a simulated retail dataset as part of the ALX Data Engineering program capstone.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <a href="https://github.com/yourusername/data-warehouse" target="_blank" class="btn-blue" style="font-size:11px;padding:9px 14px">
+          <i class="ti ti-brand-github"></i> GITHUB
+        </a>
+      </div>
+    </div> 
+
+    <div class="service-card" style="border-color:var(--blue)">
+      <div class="service-icon" style="background:#eff6ff;color:var(--blue)"><i class="ti ti-report-analytics"></i></div>
+      <div class="service-title">Annual Program Report Automation</div>
+      <div class="service-desc">Automated the generation of quarterly program reports from raw Excel inputs using Python, reducing manual reporting time by over 70%.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <a href="https://github.com/yourusername/report-automation" target="_blank" class="btn-blue" style="font-size:11px;padding:9px 14px">
+          <i class="ti ti-presentation"></i> VIEW SLIDES
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div> -->
+
+
+    <!-- PORTFOLIO 
+    <div id="page-portfolio" class="page">
+      <div class="ph">
+        <div class="ph-ico" style="background:#eff6ff;color:var(--blue)"><i class="ti ti-folder-open"></i></div>
+        <h2>Portfolio Projects</h2>
+        <p>This section will showcase your data analysis and engineering projects — dashboards, pipeline work, NGO reports, and more.</p>
+        <span class="ph-badge" style="background:#eff6ff;color:var(--blue);border:1px solid #bfdbfe">COMING SOON</span>
+      </div>
+    </div>
+    -->
+
+    <!-- ELEVATOR PITCH -->
+    <div id="page-elevator" class="page">
+      <div class="ph">
+        <div class="ph-ico" style="background:#ecfdf5;color:var(--green)"><i class="ti ti-video"></i></div>
+        <h2>Elevator Pitch</h2>
+        <p>A short video introducing who I am, what I do, and the impact I aim to create through data — coming soon.</p>
+        <span class="ph-badge" style="background:#ecfdf5;color:var(--green);border:1px solid #a7f3d0">VIDEO COMING SOON</span>
+      </div>
+    </div>
+
+  </main>
+
+  <button class="scroll-top" id="st" onclick="document.getElementById('main').scrollTo({top:0,behavior:'smooth'})">
+    <i class="ti ti-chevron-up"></i>
+  </button>
+
+  <script>
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      btn.classList.add('active');
+      document.getElementById('main').scrollTop = 0;
+    }
+    document.getElementById('main').addEventListener('scroll', function() {
+      document.getElementById('st').classList.toggle('vis', this.scrollTop > 200);
+    });
+  </script>
+</body>
+</html>
